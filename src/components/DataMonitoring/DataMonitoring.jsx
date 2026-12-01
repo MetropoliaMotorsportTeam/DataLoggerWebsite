@@ -97,17 +97,23 @@ function DataMonitoring() {
 
   // SOCKET SETUP
 
-  useEffect(() => {
-    const socket = io(getSocketUrl(), {
+ useEffect(() => {
+    const socketUrl = getSocketUrl();
+    const socket = io(socketUrl, {
       path: '/socket.io',
-      transports: ['websocket', 'polling'],
     });
     socketRef.current = socket;
+    
+
     const handler = (data) => {
+  
       const frames = data?.decodedFrames || [];
       if (!frames.length) return;
+
       const currentSignals = selectedSignalsRef.current;
       const newAvailableSignals = new Set();
+
+
       for (const frame of frames) {
         if (!frame.decoded) continue;
         for (const [signalName, value] of Object.entries(frame.decoded)) {
@@ -126,15 +132,26 @@ function DataMonitoring() {
         }
       }
 
-    if (newAvailableSignals.size > 0 && liveModeRef.current) {
-      setAvailableSignals((prev) => {
-        const merged = new Set([...prev, ...newAvailableSignals]);
-        return Array.from(merged).sort();
-      });
-    }
+      if (newAvailableSignals.size > 0 && liveModeRef.current) {
+        setAvailableSignals((prev) => {
+          const merged = new Set([...prev, ...newAvailableSignals]);
+          return Array.from(merged).sort();
+        });
+      }
     };
-    socket.on('connect', () => setSocketStatus('Connected'));
+
+    socket.on('connect', () => {
+      setSocketStatus('Connected');
+      console.log('🔌 Socket connected to backend');
+
+    });
+
+    socket.on('connect_error', (err) => {
+      console.error('❌ Socket connection error:', err.message);
+    });
+
     socket.on('telemetry', handler);
+
     socket.on('persisted_signals', ({ signals = [] } = {}) => {
       const normalized = Array.isArray(signals)
         ? signals.map(String).sort()
@@ -148,20 +165,20 @@ function DataMonitoring() {
           : 'No saved signal filter active'
       );
     });
-    socket.on('disconnect', () => setSocketStatus('Disconnected'));
+
+    socket.on('disconnect', (reason) => {
+      setSocketStatus('Disconnected');
+      console.warn('🔌 Socket disconnected:', reason);
+    });
+
     return () => {
       socket.off('connect');
-
+      socket.off('connect_error');
       socket.off('telemetry', handler);
-
       socket.off('persisted_signals');
-
       socket.off('disconnect');
-
       socket.disconnect();
-
     };
-
   }, []);
 
 
