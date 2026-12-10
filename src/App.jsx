@@ -3,7 +3,7 @@ import AppRoutes from "./routes/AppRoutes";
 import "./index.css";
 import Feedback from "./components/Feedback/Feedback";
 
-const HIDE_FEEDBACK_ON = ["/login"];
+const HIDE_FEEDBACK_ON = ["/login", "/admin"];
 
 function FeedbackVisibility() {
   const { pathname } = useLocation();

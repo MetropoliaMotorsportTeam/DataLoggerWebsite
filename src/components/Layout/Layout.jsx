@@ -13,6 +13,7 @@ function Layout({ children }) {
     { name: 'Sessions', path: '/sessions' },
     { name: 'Packing List', path: '/packinglist' },
     { name: 'Pedal Mapping', path: '/pedalmapping' },
+    { name: 'Admin', path: '/admin'},
   ];
 
   const handleLogout = () => {
