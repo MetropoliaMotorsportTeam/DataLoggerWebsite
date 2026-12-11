@@ -120,7 +120,7 @@ function FeedbackCard({ item, onUpdated }) {
                 `${API_URL}/feedback/${encodeURIComponent(item.id)}`,
                 {
                     method: "PATCH",
-                    credentials: "include",
+                    //credentials: "include",
                     headers: {
                         "Content-Type": "application/json",
                         ...getAuthHeaders(),
@@ -307,7 +307,7 @@ export default function FeedbackAdmin() {
 
             try {
                 const response = await fetch(`${API_URL}/feedback`, {
-                    credentials: "include",
+                    //credentials: "include",
                     headers: {
                         ...getAuthHeaders(),
                         Accept: "application/json",
