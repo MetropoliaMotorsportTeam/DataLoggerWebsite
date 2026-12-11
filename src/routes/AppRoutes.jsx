@@ -8,6 +8,7 @@ import SessionsPage from "../pages/SessionsPage";
 import Packinglist from "../pages/PackingList";
 import PedalMappingPage from "../pages/PedalMapping";
 import LoginPage from "../pages/LoginPage";
+import AdminPage from "../pages/AdminPage";
 
 
 function ProtectedRoute({ children }) {
@@ -94,6 +95,17 @@ function AppRoutes() {
           <ProtectedRoute>
             <Layout>
               <PedalMappingPage />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute>
+            <Layout>
+              <AdminPage />
             </Layout>
           </ProtectedRoute>
         }
